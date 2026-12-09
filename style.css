@@ -1,4 +1,8 @@
 
+/* =====================================
+   ROOT VARIABLES
+===================================== */
+
 :root {
     --primary: #8b70c9;
     --primary-dark: #6e53ae;
@@ -9,6 +13,11 @@
     --muted: #777184;
     --border: #e9e2f2;
 }
+
+
+/* =====================================
+   GLOBAL STYLES
+===================================== */
 
 * {
     margin: 0;
@@ -28,6 +37,15 @@ a {
     text-decoration: none;
     color: inherit;
 }
+
+button {
+    font-family: inherit;
+}
+
+
+/* =====================================
+   NAVIGATION
+===================================== */
 
 .navbar {
     height: 80px;
@@ -49,7 +67,8 @@ a {
     font-weight: 700;
 }
 
-.logo span {
+.logo span,
+footer h3 span {
     color: var(--primary);
 }
 
@@ -84,17 +103,24 @@ a {
     cursor: pointer;
 }
 
+
+/* =====================================
+   HERO SECTION
+   TEXT LEFT - PHOTO RIGHT
+===================================== */
+
 .hero {
     min-height: 650px;
     padding: 90px 10%;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
     align-items: center;
-    justify-content: space-between;
     gap: 60px;
 }
 
 .hero-content {
     max-width: 620px;
+    min-width: 0;
 }
 
 .intro-tag,
@@ -139,7 +165,6 @@ a {
 .secondary-btn {
     padding: 13px 25px;
     border-radius: 30px;
-    font-family: inherit;
     font-size: 14px;
     display: inline-block;
     cursor: pointer;
@@ -160,6 +185,12 @@ a {
 .secondary-btn {
     border: 1px solid var(--primary);
     color: var(--primary);
+    transition: 0.3s;
+}
+
+.secondary-btn:hover {
+    background: var(--primary);
+    color: white;
 }
 
 .social-links {
@@ -168,16 +199,26 @@ a {
     margin-top: 40px;
     font-size: 13px;
     color: var(--muted);
+    flex-wrap: wrap;
 }
 
 .social-links a:hover {
     color: var(--primary);
 }
 
+
+/* =====================================
+   PROFILE IMAGE
+===================================== */
+
 .hero-image {
     position: relative;
-    width: 350px;
-    flex-shrink: 0;
+    width: 100%;
+    max-width: 350px;
+    justify-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .image-frame {
@@ -185,37 +226,60 @@ a {
     border: 12px solid white;
     border-radius: 48% 48% 15px 15px;
     height: 430px;
+    width: 100%;
     box-shadow: 0 15px 50px rgba(80, 55, 120, 0.12);
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
 }
 
-.profile-placeholder {
-    text-align: center;
-    color: var(--primary);
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
 }
 
-.profile-placeholder span {
-    font-family: 'Playfair Display', serif;
-    font-size: 80px;
+.upload-photo-btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: 1px solid var(--primary);
+    border-radius: 30px;
+    background: white;
+    color: var(--primary-dark);
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-photo-btn:hover {
+    background: var(--primary);
+    color: white;
 }
 
 .floating-card {
     position: absolute;
-    bottom: 30px;
+    bottom: 55px;
     left: -55px;
     background: white;
     padding: 15px 20px;
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.08);
     font-size: 12px;
+    z-index: 2;
 }
 
 .floating-card span {
     color: var(--primary);
     margin-right: 8px;
 }
+
+
+/* =====================================
+   GENERAL SECTIONS
+===================================== */
 
 .section {
     padding: 95px 10%;
@@ -235,6 +299,11 @@ a {
 .section-heading p {
     color: var(--muted);
 }
+
+
+/* =====================================
+   ABOUT SECTION
+===================================== */
 
 .about-content {
     display: grid;
@@ -292,6 +361,11 @@ a {
     font-size: 13px;
 }
 
+
+/* =====================================
+   SKILLS SECTION
+===================================== */
+
 .skills {
     background: #f1ecf9;
 }
@@ -310,6 +384,11 @@ a {
 .skill-icon {
     font-size: 38px;
 }
+
+
+/* =====================================
+   PROJECTS SECTION
+===================================== */
 
 .projects {
     background: var(--background);
@@ -376,6 +455,11 @@ a {
     font-weight: 700;
 }
 
+
+/* =====================================
+   EDUCATION SECTION
+===================================== */
+
 .education {
     background: #f1ecf9;
 }
@@ -427,6 +511,11 @@ a {
     margin-top: 8px;
 }
 
+
+/* =====================================
+   CONTACT SECTION
+===================================== */
+
 .contact-container {
     max-width: 950px;
     margin: auto;
@@ -471,6 +560,7 @@ a {
     font-family: inherit;
     outline: none;
     background: #fcfbfe;
+    width: 100%;
 }
 
 #contactForm input:focus,
@@ -482,10 +572,24 @@ a {
     resize: vertical;
 }
 
+#contactForm button {
+    font-family: inherit;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
 footer {
     padding: 35px 10%;
     text-align: center;
     border-top: 1px solid var(--border);
+}
+
+footer h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
 }
 
 footer p {
@@ -494,9 +598,13 @@ footer p {
     margin-top: 8px;
 }
 
-/* RESPONSIVE DESIGN */
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 1000px) {
+
     .navbar {
         padding: 0 5%;
     }
@@ -507,6 +615,7 @@ footer p {
 
     .hero {
         padding: 70px 7%;
+        gap: 35px;
     }
 
     .skills-grid {
@@ -516,9 +625,12 @@ footer p {
     .project-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
 }
 
+
 @media (max-width: 760px) {
+
     .navbar nav {
         display: none;
         position: absolute;
@@ -543,13 +655,23 @@ footer p {
         display: block;
     }
 
+    /* Stack text and photo on mobile */
     .hero {
-        flex-direction: column-reverse;
+        grid-template-columns: 1fr;
         text-align: center;
+        gap: 35px;
+        padding: 70px 7%;
+    }
+
+    .hero-content {
+        max-width: 100%;
     }
 
     .hero-image {
         width: 270px;
+        max-width: 100%;
+        justify-self: center;
+        margin: auto;
     }
 
     .image-frame {
@@ -585,9 +707,12 @@ footer p {
     .section-heading h2 {
         font-size: 32px;
     }
+
 }
 
+
 @media (max-width: 450px) {
+
     .skills-grid,
     .about-cards {
         grid-template-columns: 1fr;
@@ -596,4 +721,9 @@ footer p {
     .hero h2 {
         font-size: 18px;
     }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
 }
